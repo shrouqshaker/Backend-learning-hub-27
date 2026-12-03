@@ -7,12 +7,22 @@ export interface TokenPayload {
 }
 
 export const generateToken = (payload: TokenPayload): string => {
-  // TODO: jwt.sign with process.env.JWT_SECRET, expiresIn "1h"
-  throw new Error("Not implemented");
+  const secret = process.env.JWT_SECRET;
+  if (!secret) throw new Error("JWT_SECRET is required");
+  return jsonwebtoken.sign(payload, secret, { algorithm: "HS256", expiresIn: "1h" });
 };
 
 export const verifyToken = (token: string): TokenPayload => {
-  // TODO: jwt.verify with process.env.JWT_SECRET
-  // TODO: throw if invalid/expired
-  throw new Error("Not implemented");
+  const secret = process.env.JWT_SECRET;
+  if (!secret) throw new Error("JWT_SECRET is required");
+  const decoded = jsonwebtoken.verify(token, secret, { algorithms: ["HS256"] });
+  if (
+    typeof decoded === "string" ||
+    typeof decoded.id !== "string" ||
+    typeof decoded.email !== "string" ||
+    (decoded.role !== "user" && decoded.role !== "admin")
+  ) {
+    throw new Error("Invalid token payload");
+  }
+  return { id: decoded.id, email: decoded.email, role: decoded.role };
 };

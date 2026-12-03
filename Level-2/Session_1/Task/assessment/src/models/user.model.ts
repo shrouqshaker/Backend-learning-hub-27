@@ -6,11 +6,28 @@ export interface IUser extends Document {
   password: string;
   role: "user" | "admin";
 }
+const userSchema = new mongoose.Schema<IUser>({
+  name: {
+    type: String,
+    required: true,
+  },
 
-// TODO: userSchema
-//   name:     String, required
-//   email:    String, required, unique
-//   password: String, required
-//   role:     String, enum ["user","admin"], default "user"
+  email: {
+    type: String,
+    required: true,
+    unique: true,
+  },
 
-export const User = mongoose.model<IUser>("User", /* userSchema */ new mongoose.Schema({}));
+  password: {
+    type: String,
+    required: true,
+  },
+
+  role: {
+    type: String,
+    enum: ["user", "admin"],
+    default: "user",
+  },
+});
+
+export const User = mongoose.model<IUser>("User", userSchema);

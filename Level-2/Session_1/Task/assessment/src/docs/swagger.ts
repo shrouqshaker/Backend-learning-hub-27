@@ -1,4 +1,5 @@
 import swaggerJsdoc from "swagger-jsdoc";
+import path from "path";
 
 const options = {
   definition: {
@@ -9,9 +10,13 @@ const options = {
       description: "Assessment API",
     },
     servers: [{ url: "http://localhost:3000" }],
-    // TODO: add components.securitySchemes.bearerAuth (type http, scheme bearer, bearerFormat JWT)
+    components: {
+      securitySchemes: {
+        bearerAuth: { type: "http", scheme: "bearer", bearerFormat: "JWT" },
+      },
+    },
   },
-  apis: ["./src/routes/*.ts"],
+  apis: [path.join(__dirname, "../routes/*.{ts,js}").replace(/\\/g, "/")],
 };
 
 export const swaggerSpec = swaggerJsdoc(options);

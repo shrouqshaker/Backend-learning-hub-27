@@ -1,8 +1,15 @@
 import { Request, Response, NextFunction } from "express";
 
 export const validateTreasure = (req: Request, res: Response, next: NextFunction): void => {
-  // TODO: check name (string), category (string), value (number) exist and have the right types
-  // TODO: if invalid -> 400 { message: "Invalid treasure data" }
-  // TODO: otherwise next()
-  throw new Error("Not implemented");
+  const { name, category, value, description } = req.body ?? {};
+  if (
+    typeof name !== "string" || !name.trim() ||
+    typeof category !== "string" || !category.trim() ||
+    typeof value !== "number" || !Number.isFinite(value) ||
+    (description !== undefined && typeof description !== "string")
+  ) {
+    res.status(400).json({ message: "Invalid treasure data" });
+    return;
+  }
+  next();
 };
