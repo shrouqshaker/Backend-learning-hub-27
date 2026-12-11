@@ -1,0 +1,339 @@
+{
+  "info": {
+    "name": "LMS - Session 2",
+    "description": "Courses and lessons API. Send the requests in order. Create requests save IDs for the following requests.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "courseId",
+      "value": ""
+    },
+    {
+      "key": "lessonId",
+      "value": ""
+    },
+    {
+      "key": "secondLessonId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Create course",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/courses",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Introduction to TypeScript\",\n  \"description\": \"Learn TypeScript fundamentals\",\n  \"instructor\": \"Ahmed\",\n  \"category\": \"programming\",\n  \"duration\": 20\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.set(\"courseId\", pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Get all courses",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/courses"
+      },
+      "response": []
+    },
+    {
+      "name": "Get course by ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/courses/{{courseId}}"
+      },
+      "response": []
+    },
+    {
+      "name": "Search courses",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/courses?search=typescript"
+      },
+      "response": []
+    },
+    {
+      "name": "Filter courses",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/courses?category=programming"
+      },
+      "response": []
+    },
+    {
+      "name": "Search and filter courses",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/courses?search=typescript&category=programming"
+      },
+      "response": []
+    },
+    {
+      "name": "Update course",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/courses/{{courseId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"duration\": 30\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Add first lesson",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/courses/{{courseId}}/lessons",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"TypeScript Interfaces\",\n  \"content\": \"Introduction to interfaces\",\n  \"order\": 1\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.set(\"lessonId\", pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Add second lesson",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/courses/{{courseId}}/lessons",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"TypeScript Generics\",\n  \"content\": \"Introduction to generics\",\n  \"order\": 2\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.set(\"secondLessonId\", pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Get course lessons",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/courses/{{courseId}}/lessons"
+      },
+      "response": []
+    },
+    {
+      "name": "Update lesson",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/lessons/{{lessonId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"content\": \"Updated introduction to interfaces\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Reorder lessons",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/courses/{{courseId}}/lessons/reorder",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"lessonIds\": [{{secondLessonId}}, {{lessonId}}]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get reordered lessons",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/courses/{{courseId}}/lessons"
+      },
+      "response": []
+    },
+    {
+      "name": "Course not found",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/courses/999999"
+      },
+      "response": []
+    },
+    {
+      "name": "Incomplete reorder",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/courses/{{courseId}}/lessons/reorder",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"lessonIds\": []\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete lesson",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/lessons/{{lessonId}}"
+      },
+      "response": []
+    },
+    {
+      "name": "Lesson not found",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/lessons/{{lessonId}}"
+      },
+      "response": []
+    },
+    {
+      "name": "Delete course",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/courses/{{courseId}}"
+      },
+      "response": []
+    },
+    {
+      "name": "Deleted course not found",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/courses/{{courseId}}"
+      },
+      "response": []
+    },
+    {
+      "name": "Deleted course lesson not found",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/lessons/{{secondLessonId}}"
+      },
+      "response": []
+    }
+  ]
+}
+
